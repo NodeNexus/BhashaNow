@@ -1,0 +1,3 @@
+# Optional: lets the camera page read text in pictures. Downloads PyTorch.
+-r requirements.txt
+easyocr>=1.7

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Profile · BhashaNow{% endblock %}
+{% block main %}
+<form method="post" class="card">
+  <h1>Profile</h1>{% include "token.html" %}
+  <label for="fullName">Name</label><input id="fullName" name="fullName" autocomplete="name" maxlength="80" value="{{ user.name }}" required>
+  <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" value="{{ user.email }}" required>
+  <label for="preferredLanguage">Script you read best</label>
+  <select id="preferredLanguage" name="preferredLanguage">{% for key, value in languages.items() %}<option value="{{ key }}"{% if key == user.language %} selected{% endif %}>{{ value[0] }}</option>{% endfor %}</select>
+  <button class="button">Save profile</button>
+</form>
+<form method="post" action="{{ url_for('pages.new_passkeys') }}" class="card">
+  <h2>Passkeys</h2>{% include "token.html" %}
+  <p>Making new passkeys stops the old ones from working.</p>
+  <button>Make new passkeys</button>
+</form>
+{% endblock %}

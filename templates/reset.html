@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Set a new password · BhashaNow{% endblock %}
+{% block main %}
+<form method="post" class="card">
+  <h1>Set a new password</h1>{% include "token.html" %}
+  <p class="hint">BhashaNow does not send email. Use one of the passkeys you saved when you signed up.</p>
+  <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" value="{{ email or '' }}" required>
+  <label for="passkey">Passkey</label><input id="passkey" name="passkey" class="key" placeholder="ABCD-1234-EFGH" autocomplete="off" required>
+  <label for="password">New password</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+  <button class="button">Change password</button>
+</form>
+{% endblock %}

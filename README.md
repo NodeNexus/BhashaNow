@@ -1,97 +1,62 @@
-# BhashaNow 🌐🔤
+# BhashaNow
 
-**BhashaNow** is an AI-powered Multilingual Optical Character Recognition (OCR) and Text Transliteration web application designed to bridge language barriers across Indic languages. Built using Python, Flask, and EasyOCR, it allows users to upload images, extract text in real-time, and transliterate script between supported Indian languages seamlessly.
+Reads Indian signs and texts to you in the letters you know.
 
----
+**[Try it in your browser](https://nodenexus.github.io/BhashaNow/)**
 
-## ✨ Key Features
+[![BhashaNow, shown in its browser demo](https://nodenexus.github.io/BhashaNow/preview.png)](https://nodenexus.github.io/BhashaNow/)
 
-- **Multi-Language OCR**: Extract text from images and documents across multiple Indic scripts including Hindi, Marathi, Nepali, Urdu, Telugu, Kannada, Bengali, and Assamese.
-- **Real-Time Camera Integration**: Capture live images directly from your device camera for instant text detection.
-- **Script Transliteration**: Convert text between different Indic writing systems with high fidelity.
-- **Secure Authentication**: Supports traditional password login as well as web-based passkey registration and authentication.
-- **Credit / Token System**: Integrated token management for user query limits and usage tracking.
+## What it does
 
----
+- Changes the letters and keeps the words, so that a sign in Tamil can be read aloud by someone who knows only Hindi or English letters.
+- Handles 14 languages, from Hindi, Bengali and Tamil to Urdu, plus English letters.
+- Reads signs from a photo for eight of them, right from the camera of your phone.
+- Drops the silent "a" at the end of Hindi or Bengali words, so that the reading sounds right.
+- Keeps a map of the places where you scanned something, for your own account only.
 
-## 🌐 Supported Languages
+## Run it
 
-| Language | Language Code | Engine |
-| :--- | :---: | :---: |
-| **Hindi** | `hi` | EasyOCR |
-| **Marathi** | `hi` | EasyOCR |
-| **Nepali** | `hi` | EasyOCR |
-| **Urdu** | `ur` | EasyOCR |
-| **Telugu** | `te` | EasyOCR |
-| **Kannada** | `kn` | EasyOCR |
-| **Bengali** | `bn` | EasyOCR |
-| **Assamese** | `bn` | EasyOCR |
-
----
-
-## 🛠️ Tech Stack
-
-- **Backend**: Python 3.x, Flask Web Framework
-- **OCR Engine**: EasyOCR (PyTorch-backed deep learning model)
-- **Database**: SQLite (`database.db`)
-- **Frontend**: HTML5, CSS3, JavaScript, Jinja2 Templates
-
----
-
-## 🚀 Installation & Setup
-
-### Prerequisites
-- Python 3.9+ installed on your system.
-
-### Steps
-
-1. **Clone the Repository**:
+1. Get the code:
    ```bash
    git clone https://github.com/NodeNexus/BhashaNow.git
    cd BhashaNow
-   ```
-
-2. **Create a Virtual Environment** (Optional but recommended):
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. **Install Dependencies**:
-   ```bash
    pip install -r requirements.txt
+   python app.py
    ```
+2. Open <http://127.0.0.1:5000>.
+3. To read photos, also run `pip install -r requirements-ocr.txt`. That is a large download, because it brings PyTorch.
 
-4. **Initialize Database & Run Application**:
-   ```bash
-   python initialise.py
-   python app_Transliterate.py
-   ```
+## Settings
 
-5. **Open Application**:
-   Navigate to `http://127.0.0.1:5000` in your web browser.
+Environment variables:
 
----
+| Setting | Default | What it does |
+|---|---|---|
+| `SECRET_KEY` | new at every start | Set your own, or everyone is signed out after a restart. |
+| `BHASHANOW_DB` | database.db | Where the database is. |
+| `COOKIE_SECURE` | off | 1 when the site runs on https. |
+| `HOST`, `PORT` | 127.0.0.1, 5000 | Where it listens. |
 
-## 📄 Project Structure
+## How it works
 
+All Indian scripts share the same order of sounds, so a letter can be replaced by its partner in another script. [Aksharamukha](https://github.com/virtualvinodh/aksharamukha) does that part. BhashaNow adds what a traveller needs around it: casual typing such as "dhanyavaad", silent letters, photos and accounts.
+
+For other programs there is `POST /api/transliterate` with `text`, `source` and `target`.
+
+## Tested
+
+68 tests for the scripts, the accounts and the pages. The tests replace the picture reader by a stand-in, so reading real photos was not tested since the rewrite.
+
+```bash
+pytest
 ```
-BhashaNow/
-├── app_Transliterate.py      # Main Flask application & routes
-├── initialise.py             # Database initialization & EasyOCR setup
-├── database.db               # SQLite database store
-├── requirements.txt          # Python dependencies
-├── static/                   # Static assets (images, QR codes, icons)
-└── templates/                # Jinja2 HTML templates
-    ├── landing.html          # Homepage
-    ├── text-transliteration.html # OCR & transliteration dashboard
-    ├── camera.html           # Live camera OCR scanner
-    ├── signup.html           # User registration
-    └── passkey_login.html    # Passkey authentication page
-```
 
----
+## Good to know
 
-## 📜 License
+- It does not translate. It helps you to read a name or a word aloud, not to understand it.
+- Urdu can be written but not read, because everyday Urdu leaves out the short vowels.
+- Photos of Gujarati, Punjabi, Odia, Tamil, Malayalam and Urdu are not supported yet.
 
-This project is licensed under the [MIT License](LICENSE).
+## Licence
+
+[MIT](LICENSE)

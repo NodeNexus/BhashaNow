@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Convert text · BhashaNow{% endblock %}
+{% block main %}
+<h1>Convert text</h1>
+<form id="convert" class="converter">
+  <div>
+    <label for="from">From</label>
+    <select id="from">{% for key, label in sources.items() %}<option value="{{ key }}"{% if key == 'hindi' %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <label for="text" class="hidden">Your text</label>
+    <textarea id="text" rows="7" maxlength="5000" placeholder="नमस्ते, आप कैसे हैं?" required></textarea>
+  </div>
+  <div>
+    <label for="to">To</label>
+    <select id="to">{% for key, value in languages.items() %}<option value="{{ key }}"{% if key == (user.language if user and user.language != 'hindi' else 'english') %} selected{% endif %}>{{ value[0] }}</option>{% endfor %}</select>
+    <label for="result" class="hidden">Result</label>
+    <textarea id="result" rows="7" readonly placeholder="The result appears here."></textarea>
+  </div>
+  <p class="actions"><button class="button">Convert</button><button type="button" id="copy">Copy result</button><span id="status" role="status"></span></p>
+</form>
+<p class="hint">This changes the letters, not the language. For English letters, type long vowels twice: <kbd>dhanyavaad</kbd>.</p>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='text.js') }}"></script>{% endblock %}

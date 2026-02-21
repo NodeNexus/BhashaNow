@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Your passkeys · BhashaNow{% endblock %}
+{% block main %}
+<div class="card">
+  <h1>Save these passkeys</h1>
+  <p>Each one signs you in without your password, and lets you set a new password. They are shown only now.</p>
+  <ul class="keys">{% for key in keys %}<li>{{ key }}</li>{% endfor %}</ul>
+  <a class="button" href="{{ url_for('pages.hub') }}">I saved them</a>
+</div>
+{% endblock %}
