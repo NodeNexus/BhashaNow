@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BhashaNow by Vaishnav Balpande</title>
+<meta name="description" content="Reads Indian signs and texts to you in the letters you know.">
+<link rel="canonical" href="https://nodenexus.github.io/BhashaNow/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BhashaNow by Vaishnav Balpande">
+<meta property="og:description" content="Reads Indian signs and texts to you in the letters you know.">
+<meta property="og:url" content="https://nodenexus.github.io/BhashaNow/">
+<meta property="og:image" content="https://nodenexus.github.io/BhashaNow/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/BhashaNow">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>BhashaNow</h1><p class="lead">Reads Indian signs and texts to you in the letters you know.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/BhashaNow">See the code</a><a class="pill" href="#build">Run it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div id="stage"></div></div>
+<div class="world"><h2>Read a sign</h2><p class="about">Choose a sign and the letters you can read. The readings were made with the app itself.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Prepared with the app. The app reads any text you type or photograph, not only these signs.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Changes the letters and keeps the words, so that a sign in Tamil can be read aloud by someone who knows only Hindi or English letters.</li><li>Handles 14 languages, from Hindi, Bengali and Tamil to Urdu, plus English letters.</li><li>Reads signs from a photo for eight of them, right from the camera of your phone.</li><li>Drops the silent &quot;a&quot; at the end of Hindi or Bengali words, so that the reading sounds right.</li><li>Keeps a map of the places where you scanned something, for your own account only.</li></ul></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Run it</h2></div>
+<div><ol class="steps"><li><div><p>Get the code:</p>
+<pre tabindex="0"><code>git clone https://github.com/NodeNexus/BhashaNow.git
+cd BhashaNow
+pip install -r requirements.txt
+python app.py</code></pre>
+</div></li><li><div>Open <a href="http://127.0.0.1:5000">http://127.0.0.1:5000</a>.</div></li><li><div>To read photos, also run <code>pip install -r requirements-ocr.txt</code>. That is a large download, because it brings PyTorch.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>How it works</h2></div>
+<div><div class="text"><p>All Indian scripts share the same order of sounds, so a letter can be replaced by its partner in another script. <a href="https://github.com/virtualvinodh/aksharamukha">Aksharamukha</a> does that part. BhashaNow adds what a traveller needs around it: casual typing such as &quot;dhanyavaad&quot;, silent letters, photos and accounts.</p>
+<p>For other programs there is <code>POST /api/transliterate</code> with <code>text</code>, <code>source</code> and <code>target</code>.</p></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>SECRET_KEY</code></td><td role="cell">new at every start</td><td role="cell">Set your own, or everyone is signed out after a restart.</td></tr><tr role="row"><td role="cell"><code>BHASHANOW_DB</code></td><td role="cell">database.db</td><td role="cell">Where the database is.</td></tr><tr role="row"><td role="cell"><code>COOKIE_SECURE</code></td><td role="cell">off</td><td role="cell">1 when the site runs on https.</td></tr><tr role="row"><td role="cell"><code>HOST</code><br><code>PORT</code></td><td role="cell">127.0.0.1, 5000</td><td role="cell">Where it listens.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>It does not translate. It helps you to read a name or a word aloud, not to understand it.</li><li>Urdu can be written but not read, because everyday Urdu leaves out the short vowels.</li><li>Photos of Gujarati, Punjabi, Odia, Tamil, Malayalam and Urdu are not supported yet.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>68 tests for the scripts, the accounts and the pages. The tests replace the picture reader by a stand-in, so reading real photos was not tested since the rewrite.</p></div><pre tabindex="0"><code>pytest</code></pre></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../Predictive-Machine-Health-Monitoring-for-Early-Failure-Detection-Preventive-Maintenance/"><span>Next project</span><b>Machine health monitor</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/bhasha.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
